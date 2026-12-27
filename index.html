@@ -1,218 +1,248 @@
-<!doctype html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AIT304 — Exam · الـ103 سؤال</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIT304 — بنك الأسئلة التفاعلي</title>
 <style>
 :root{
-  --bg:#0b1016;--bg2:#0f1620;--card:#121b26;--line:#1e2b3a;
-  --fg:#d7e3ee;--dim:#7d8ea1;--amber:#e0b64a;--green:#4ec9a0;--red:#e26d6d;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --bg:#0d1117; --card:#161b22; --card2:#1c2430; --border:#2d3748;
+  --txt:#e6edf3; --muted:#8b98a9; --accent:#5eead4; --accent2:#818cf8;
+  --good:#34d399; --bad:#f87171; --warn:#fbbf24;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.6}
-body{min-height:100dvh}
-.wrap{max-width:720px;margin:0 auto;padding:22px 16px 40px}
-.hide{display:none!important}
-.badge{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--amber);border:1px solid var(--line);border-radius:4px;padding:3px 8px;margin-bottom:14px}
-h1{font-size:23px;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
-.sub{color:var(--dim);font-size:13px;line-height:1.9;word-break:break-word}
-.note{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:6px;padding:14px 16px;margin:20px 0;font-size:13.5px;color:#b9c7d6}
-.note b{color:var(--amber)}
-.rtl{direction:rtl;text-align:right}
-.row{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13.5px}
-.sw{position:relative;width:44px;height:24px;flex:none;border-radius:12px;background:#22303f;border:1px solid var(--line);cursor:pointer;transition:.2s}
-.sw::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#7d8ea1;transition:.2s}
-.sw.on{background:#1d4a3a;border-color:#2c6b55}
-.sw.on::after{left:22px;background:var(--green)}
-.btn{display:block;width:100%;margin-top:16px;font-family:var(--mono);font-size:15px;font-weight:700;padding:15px;border-radius:9px;border:1px solid #2c6b55;background:#12352a;color:#bff0de;cursor:pointer}
-.btn:active{transform:scale(.99)}
-.btn.ghost{background:transparent;border-color:var(--line);color:var(--dim);font-weight:400;font-size:13.5px;padding:12px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.track{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--amber));transition:width .25s}
-.qn{font-size:12px;color:var(--dim);white-space:nowrap}
-.lec{color:var(--amber);font-size:11.5px;letter-spacing:.06em;margin:18px 0 8px}
-.stem{font-weight:600;font-size:16px;line-height:1.5;margin:6px 0 16px}
-.opt{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:13px 14px;margin:9px 0;font-size:14px;color:#c2cfdc;cursor:pointer;transition:.15s;user-select:none}
-.opt:active{transform:scale(.995)}
-.opt .L{color:var(--dim);flex:none;width:18px;font-weight:700}
-.opt.sel{border-color:var(--amber);background:#1a1a12;color:#f0e3bd}
-.opt.sel .L{color:var(--amber)}
-.opt.ok{border-color:#2c6b55;background:#0e1f19;color:#bff0de}
-.opt.ok .L{color:var(--green)}
-.opt.bad{border-color:#5e2a2a;background:#1c1214;color:#f0c2c2}
-.opt.bad .L{color:var(--red)}
-.opt.lock{pointer-events:none}
-.fb{margin-top:14px;font-size:13.5px;padding:11px 13px;border-radius:8px;border:1px solid var(--line);background:var(--bg2)}
-.fb:empty{display:none}
-.fb.good{border-color:#2c6b55;color:#bff0de}
-.fb.wrong{border-color:#5e2a2a;color:#f0c2c2}
-.score{font-size:52px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px}
-.score small{font-size:20px;color:var(--dim);font-weight:400}
-.verdict{font-size:15px;margin:8px 0 18px}
-.stats{display:flex;gap:10px;margin:16px 0 22px}
-.stat{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:11px 12px;text-align:center}
-.stat b{display:block;font-size:20px}
-.stat span{font-size:11px;color:var(--dim)}
-.rev{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:8px;padding:12px 14px;margin:9px 0;font-size:13.5px}
-.rev .q{font-weight:600;margin-bottom:7px}
-.rev .y{color:var(--red)}
-.rev .c{color:var(--green)}
-.foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px;text-align:center}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+header{text-align:center;padding:32px 0 20px}
+h1{font-size:1.9rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:6px;font-size:.95rem}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:20px 0}
+.tip{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:.88rem}
+.tip b{color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:10px 0 22px}
+.chip{background:var(--card);border:1px solid var(--border);color:var(--txt);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.9rem;transition:.2s}
+.chip:hover{border-color:var(--accent)}
+.chip.active{background:var(--accent);color:#06251f;font-weight:700;border-color:var(--accent)}
+.chip.mistakes.active{background:var(--bad);color:#fff;border-color:var(--bad)}
+select,.btn{background:var(--card);border:1px solid var(--border);color:var(--txt);border-radius:10px;padding:9px 14px;font-size:.9rem;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.progress{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:14px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:.35s}
+.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;margin-bottom:18px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.qmeta{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tag{font-size:.72rem;background:var(--card2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;color:var(--muted)}
+.tag.lec{color:var(--accent);border-color:#134e4a}
+.qq{font-size:1.12rem;font-weight:600;margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s;text-align:right;font-size:.95rem}
+.opt:hover{border-color:var(--accent);transform:translateX(-3px)}
+.opt .k{min-width:26px;height:26px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0}
+.opt.correct{border-color:var(--good);background:rgba(52,211,153,.12)}
+.opt.correct .k{background:var(--good);color:#052e1f}
+.opt.wrong{border-color:var(--bad);background:rgba(248,113,113,.12)}
+.opt.wrong .k{background:var(--bad);color:#3d0a0a}
+.opt.disabled{cursor:default;opacity:.9}
+.feedback{margin-top:14px;font-weight:700;font-size:.95rem;display:none}
+.feedback.ok{display:block;color:var(--good)}
+.feedback.no{display:block;color:var(--bad)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:8px;flex-wrap:wrap}
+/* flashcards */
+.flash{perspective:1200px;cursor:pointer;min-height:300px}
+.flash-inner{position:relative;min-height:300px;transition:transform .6s;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;justify-content:center;padding:30px;border:1px solid var(--border)}
+.face.front{background:linear-gradient(135deg,var(--card),var(--card2))}
+.face.back{background:linear-gradient(135deg,#0f2e26,#14324a);transform:rotateY(180deg)}
+.face .lbl{font-size:.75rem;color:var(--muted);margin-bottom:12px;letter-spacing:1px}
+.face .big{font-size:1.25rem;font-weight:700}
+.face .hint{margin-top:auto;font-size:.75rem;color:var(--muted)}
+.face.back .big{color:var(--good)}
+.result{text-align:center;padding:40px 20px}
+.result .score{font-size:3rem;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.result p{color:var(--muted);margin:8px 0 20px}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:40px}
+@media(max-width:600px){h1{font-size:1.4rem}.card{padding:18px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<header>
+  <h1>AIT304 · بنك الأسئلة التفاعلي</h1>
+  <div class="sub">103 أسئلة للحفظ — المحاضرات 1 إلى 7 · اختبر نفسك أو راجع بالبطاقات</div>
+</header>
 
-<!-- START -->
-<section id="start">
-  <span class="badge">AIT304 · DATA SCIENCE PRINCIPLES</span>
-  <h1 class="rtl">امتحن نفسك في الـ103 سؤال</h1>
-  <div class="sub rtl">بنك ٢١٠ اختياري + ٩٠ صح/غلط · Lectures 1–7</div>
-  <div class="note rtl">
-    <b>ليه ١٠٣ بس؟</b> في ١٣٤ من الـ٢١٠ اختياري الإجابة الصح هي أطول اختيار، فمش هنا. والـ٢٧ اللي هنا هما جمل صح/غلط الغلط بس.
-  </div>
-  <div class="row rtl"><span>ترتيب عشوائي</span><div class="sw on" id="swShuffle"></div></div>
-  <div class="row rtl"><span>وريني الإجابة بعد كل سؤال</span><div class="sw" id="swInstant"></div></div>
-  <button class="btn rtl" id="go">ابدأ الامتحان</button>
-  <div class="foot rtl">١٠٣ سؤال · الدرجة بتتحسب في الآخر</div>
-</section>
-
-<!-- QUIZ -->
-<section id="quiz" class="hide">
-  <div class="top">
-    <span class="qn" id="qn">1 / 103</span>
-    <div class="track"><div class="fill" id="fill"></div></div>
-  </div>
-  <div class="lec" id="lec"></div>
-  <div class="stem" id="stem"></div>
-  <div id="opts"></div>
-  <div id="fb"></div>
-  <button class="btn rtl hide" id="next">التالي</button>
-</section>
-
-<!-- RESULT -->
-<section id="result" class="hide">
-  <span class="badge">AIT304 · RESULT</span>
-  <div class="score" id="score">0<small>/103</small></div>
-  <div class="verdict rtl" id="verdict"></div>
-  <div class="stats">
-    <div class="stat"><b id="sOk" style="color:var(--green)">0</b><span class="rtl">صح</span></div>
-    <div class="stat"><b id="sBad" style="color:var(--red)">0</b><span class="rtl">غلط</span></div>
-    <div class="stat"><b id="sPct" style="color:var(--amber)">0%</b><span class="rtl">النسبة</span></div>
-  </div>
-  <button class="btn rtl" id="again">امتحن تاني</button>
-  <div id="review"></div>
-</section>
-
+<div class="tips">
+  <div class="tip">💡 <b>حيلة الاختيار من متعدد:</b> من أصل 210 أسئلة، الإجابة الصحيحة هي الأطول في 118 سؤالًا (وتتعادل في 16). الأسئلة الـ 76 هنا هي الوحيدة التي لا تنطبق عليها الحيلة.</div>
+  <div class="tip">🎯 <b>حيلة الصح/خطأ:</b> من أصل 90 عبارة، 63 صحيحة. لو أجبت "صح" على كل شيء ستحصل على 63/90. ركّز حفظك على الـ 27 عبارة الخاطئة الموجودة هنا.</div>
 </div>
+
+<div class="toolbar" id="lectureChips"></div>
+<div class="toolbar">
+  <select id="modeSel">
+    <option value="quiz">📝 وضع الاختبار</option>
+    <option value="flash">🃏 وضع البطاقات</option>
+  </select>
+  <button class="btn" id="shuffleBtn">🔀 خلط</button>
+  <button class="btn" id="resetBtn">↺ إعادة التقدم</button>
+</div>
+
+<div class="stats"><span id="statText"></span><span id="modeText"></span></div>
+<div class="progress"><div id="pbar"></div></div>
+
+<div id="stage"></div>
+
+<footer>وُلّد من ملف "AIT304 — the 103 to memorise" · الأسئلة بالإنجليزية كما وردت في البنك</footer>
+</div>
+
 <script>
-const DATA = [{"k": "m", "n": 1, "q": "Which field finds useful knowledge in data by combining statistics, mathematics, computing and domain expertise?", "o": [{"L": "A", "t": "Data science"}, {"L": "B", "t": "Machine learning"}, {"L": "C", "t": "Data engineering"}, {"L": "D", "t": "Business analytics"}], "a": "A", "lec": {"n": 1, "t": "Data science and AI shape how decisions are made"}}, {"k": "m", "n": 2, "q": "According to the lecture, artificial intelligence performs:", "o": [{"L": "A", "t": "Tasks that follow a fixed list of written rules"}, {"L": "B", "t": "Tasks that only sort rows in a spreadsheet"}, {"L": "C", "t": "Tasks that only store files for later use"}, {"L": "D", "t": "Tasks that normally require human intelligence"}], "a": "D", "lec": {"n": 1, "t": "Data science and AI shape how decisions are made"}}, {"k": "m", "n": 3, "q": "Machine learning is best described as:", "o": [{"L": "A", "t": "Applying hand-written rules to data"}, {"L": "B", "t": "Storing facts inside an ontology"}, {"L": "C", "t": "Displaying results in dashboards"}, {"L": "D", "t": "Learning patterns from examples"}], "a": "D", "lec": {"n": 1, "t": "Data science and AI shape how decisions are made"}}, {"k": "m", "n": 6, "q": "Collecting data with stewardship and metadata belongs to which step?", "o": [{"L": "A", "t": "Explore the data"}, {"L": "B", "t": "Model the data"}, {"L": "C", "t": "Gather the data"}, {"L": "D", "t": "Share the evidence"}], "a": "C", "lec": {"n": 1, "t": "Data science and AI shape how decisions are made"}}, {"k": "m", "n": 7, "q": "Cleaning, inspecting and looking for patterns belongs to which step?", "o": [{"L": "A", "t": "Gather the data"}, {"L": "B", "t": "Model the data"}, {"L": "C", "t": "Explore the data"}, {"L": "D", "t": "Share the findings"}], "a": "C", "lec": {"n": 1, "t": "Data science and AI shape how decisions are made"}}, {"k": "m", "n": 8, "q": "Sharing evidence, limits and next questions belongs to which step?", "o": [{"L": "A", "t": "Collect data with metadata"}, {"L": "B", "t": "Clean and inspect patterns"}, {"L": "C", "t": "Test alternative models"}, {"L": "D", "t": "Share evidence and limits"}], "a": "D", "lec": {"n": 1, "t": "Data science and AI shape how decisions are made"}}, {"k": "m", "n": 9, "q": "Treating a row as a person, an experiment, a transaction or an event illustrates that:", "o": [{"L": "A", "t": "Data is a representation, not reality"}, {"L": "B", "t": "All data is numerical in nature"}, {"L": "C", "t": "Every row describes exactly one person"}, {"L": "D", "t": "Data quality is always very high"}], "a": "A", "lec": {"n": 1, "t": "Data science and AI shape how decisions are made"}}, {"k": "m", "n": 14, "q": "What should be done before explaining why something happened?", "o": [{"L": "A", "t": "Fit a complex model first"}, {"L": "B", "t": "Remove every outlier first"}, {"L": "C", "t": "Describe what happened"}, {"L": "D", "t": "Collect many more labels"}], "a": "C", "lec": {"n": 1, "t": "Data science and AI shape how decisions are made"}}, {"k": "m", "n": 17, "q": "A visible pattern in data is best treated as:", "o": [{"L": "A", "t": "A starting point, not a conclusion"}, {"L": "B", "t": "Proof that one variable causes another"}, {"L": "C", "t": "A finished and complete analysis"}, {"L": "D", "t": "Evidence that the sample is biased"}], "a": "A", "lec": {"n": 1, "t": "Data science and AI shape how decisions are made"}}, {"k": "m", "n": 21, "q": "In modelling, leakage means:", "o": [{"L": "A", "t": "Data was stored in the wrong folder by mistake"}, {"L": "B", "t": "Test data influenced training or model selection"}, {"L": "C", "t": "Some rows in the data have no labels at all"}, {"L": "D", "t": "The dataset is far too small to train on properly"}], "a": "B", "lec": {"n": 1, "t": "Data science and AI shape how decisions are made"}}, {"k": "m", "n": 23, "q": "The useful question about an AI system is where it:", "o": [{"L": "A", "t": "Learns, acts and can fail"}, {"L": "B", "t": "Is hosted and then deployed"}, {"L": "C", "t": "Is licensed and then purchased"}, {"L": "D", "t": "Is documented and audited"}], "a": "A", "lec": {"n": 1, "t": "Data science and AI shape how decisions are made"}}, {"k": "m", "n": 32, "q": "What is the first step of k-means?", "o": [{"L": "A", "t": "Move each centroid to its cluster mean"}, {"L": "B", "t": "Choose k and place k initial centroids"}, {"L": "C", "t": "Repeat until assignments stop changing"}, {"L": "D", "t": "Assign each point to the nearest centroid"}], "a": "B", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 35, "q": "When does k-means stop?", "o": [{"L": "A", "t": "After exactly ten iterations"}, {"L": "B", "t": "When every centroid is a data point"}, {"L": "C", "t": "When the value of k becomes zero"}, {"L": "D", "t": "When assignments stop changing"}], "a": "D", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 38, "q": "In the worked example, the new centroid of cluster {A, B} is:", "o": [{"L": "A", "t": "(1, 1)"}, {"L": "B", "t": "(1.5, 1)"}, {"L": "C", "t": "(4.5, 3.5)"}, {"L": "D", "t": "(2, 1)"}], "a": "B", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 39, "q": "What does linear regression predict?", "o": [{"L": "A", "t": "A discrete class label"}, {"L": "B", "t": "A continuous value"}, {"L": "C", "t": "A probability value"}, {"L": "D", "t": "A cluster centroid"}], "a": "B", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 41, "q": "What does the maximum margin idea in an SVM choose?", "o": [{"L": "A", "t": "The hyperplane closest to the points"}, {"L": "B", "t": "The hyperplane with the widest gap"}, {"L": "C", "t": "The hyperplane with the most errors"}, {"L": "D", "t": "A randomly oriented hyperplane"}], "a": "B", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 44, "q": "What does the RBF kernel equal when x = x'?", "o": [{"L": "A", "t": "0"}, {"L": "B", "t": "1"}, {"L": "C", "t": "-1"}, {"L": "D", "t": "2"}], "a": "B", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 45, "q": "What does the RBF kernel approach as the distance between points grows?", "o": [{"L": "A", "t": "1"}, {"L": "B", "t": "-1"}, {"L": "C", "t": "2"}, {"L": "D", "t": "0"}], "a": "D", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 46, "q": "A small gamma in the RBF kernel gives:", "o": [{"L": "A", "t": "Narrow and local influence"}, {"L": "B", "t": "Almost no influence at all"}, {"L": "C", "t": "A linear boundary always"}, {"L": "D", "t": "Wide and smooth influence"}], "a": "D", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 50, "q": "In the lecture's confusion matrix, TP = 40, FN = 20, FP = 10 and TN = 130. Accuracy is:", "o": [{"L": "A", "t": "80%"}, {"L": "B", "t": "66.7%"}, {"L": "C", "t": "75%"}, {"L": "D", "t": "85%"}], "a": "D", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 51, "q": "With TP = 40, FN = 20, FP = 10 and TN = 130, precision is:", "o": [{"L": "A", "t": "80%"}, {"L": "B", "t": "85%"}, {"L": "C", "t": "66.7%"}, {"L": "D", "t": "90%"}], "a": "A", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 53, "q": "Which formula gives recall?", "o": [{"L": "A", "t": "TP / (TP + FP)"}, {"L": "B", "t": "TN / (TN + FP)"}, {"L": "C", "t": "TP / (TP + FN)"}, {"L": "D", "t": "(TP + TN) / total"}], "a": "C", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 54, "q": "Why is a single machine limited for learning at scale?", "o": [{"L": "A", "t": "No operating system installed"}, {"L": "B", "t": "Cannot read files from disk"}, {"L": "C", "t": "Memory and compute time"}, {"L": "D", "t": "Cannot store any labels"}], "a": "C", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 60, "q": "What does the k parameter in k-means set?", "o": [{"L": "A", "t": "The number of iterations"}, {"L": "B", "t": "The learning rate value"}, {"L": "C", "t": "The number of clusters"}, {"L": "D", "t": "The number of input features"}], "a": "C", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 62, "q": "In the worked example, points A and B are assigned to cluster 1 because:", "o": [{"L": "A", "t": "They were labelled in advance"}, {"L": "B", "t": "They have the smallest coordinates"}, {"L": "C", "t": "Each is closer to A than to D"}, {"L": "D", "t": "Cluster 1 was chosen at random"}], "a": "C", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 63, "q": "Which statement about the train/test split is correct?", "o": [{"L": "A", "t": "The test set is used to fit parameters"}, {"L": "B", "t": "The test set replaces validation data"}, {"L": "C", "t": "The test set stays unseen in training"}, {"L": "D", "t": "The test set must be the largest one"}], "a": "C", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 64, "q": "A model with high training accuracy and poor test accuracy is most likely:", "o": [{"L": "A", "t": "Underfitted"}, {"L": "B", "t": "Overfitted"}, {"L": "C", "t": "Perfectly fitted"}, {"L": "D", "t": "Unsupervised"}], "a": "B", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 65, "q": "Which task is a regression task?", "o": [{"L": "A", "t": "Predicting a house price"}, {"L": "B", "t": "Predicting spam or not spam"}, {"L": "C", "t": "Grouping customers into clusters"}, {"L": "D", "t": "Reducing the number of dimensions"}], "a": "A", "lec": {"n": 2, "t": "Learning from Big Data"}}, {"k": "m", "n": 71, "q": "What does a layer of a network mean?", "o": [{"L": "A", "t": "A single file of prepared training data"}, {"L": "B", "t": "One complete pass over the training data"}, {"L": "C", "t": "A particular type of loss function"}, {"L": "D", "t": "Units at the same computational depth"}], "a": "D", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 72, "q": "Which three layers does the lecture name in a network architecture?", "o": [{"L": "A", "t": "Train, validation and test"}, {"L": "B", "t": "Input, hidden and output"}, {"L": "C", "t": "Convolution, pooling, dense"}, {"L": "D", "t": "Encoder, decoder and loss"}], "a": "B", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 77, "q": "Which activation is defined as max(0, z)?", "o": [{"L": "A", "t": "Sigmoid"}, {"L": "B", "t": "Tanh"}, {"L": "C", "t": "Softmax"}, {"L": "D", "t": "ReLU"}], "a": "D", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 78, "q": "Which activation maps values to (-1, 1) and is zero-centred?", "o": [{"L": "A", "t": "ReLU"}, {"L": "B", "t": "Sigmoid"}, {"L": "C", "t": "Tanh"}, {"L": "D", "t": "Softmax"}], "a": "C", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 79, "q": "Which formula is the sigmoid function?", "o": [{"L": "A", "t": "1 / (1 + e^-2z)"}, {"L": "B", "t": "1 / (1 - e^-z)"}, {"L": "C", "t": "1 / (1 + e^-z)"}, {"L": "D", "t": "1 / (1 + 2e^-z)"}], "a": "C", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 82, "q": "Which loss is common for regression?", "o": [{"L": "A", "t": "Binary cross-entropy"}, {"L": "B", "t": "Hinge loss function"}, {"L": "C", "t": "Triplet ranking loss"}, {"L": "D", "t": "Mean squared error"}], "a": "D", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 89, "q": "What does the learning rate eta control?", "o": [{"L": "A", "t": "The total number of hidden layers"}, {"L": "B", "t": "The step size along the gradient"}, {"L": "C", "t": "The overall size of the training set"}, {"L": "D", "t": "The number of output classes"}], "a": "B", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 94, "q": "Which challenge means the model memorises training patterns and performs poorly on unseen data?", "o": [{"L": "A", "t": "Overfitting"}, {"L": "B", "t": "Data dependence"}, {"L": "C", "t": "Compute cost"}, {"L": "D", "t": "Interpretability"}], "a": "A", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 96, "q": "What does training change in a network?", "o": [{"L": "A", "t": "The weights, to reduce the error"}, {"L": "B", "t": "The input data and its labels"}, {"L": "C", "t": "The definition of the loss function"}, {"L": "D", "t": "The held-out test set labels"}], "a": "A", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 98, "q": "Which statement about deep learning compute cost is correct?", "o": [{"L": "A", "t": "No special hardware is ever needed"}, {"L": "B", "t": "Substantial memory, time and energy"}, {"L": "C", "t": "Cost is independent of data size"}, {"L": "D", "t": "Training is always cheaper than inference"}], "a": "B", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 100, "q": "Which statement about forward propagation is correct?", "o": [{"L": "A", "t": "Weights are updated inside the pass"}, {"L": "B", "t": "Gradients are computed in this pass"}, {"L": "C", "t": "The loss is minimised inside the pass"}, {"L": "D", "t": "No weights are changed in this pass"}], "a": "D", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 101, "q": "What does a loss function convert prediction error into?", "o": [{"L": "A", "t": "A vector of freshly made labels"}, {"L": "B", "t": "A completely new training dataset"}, {"L": "C", "t": "A single learning rate value"}, {"L": "D", "t": "A scalar objective to minimise"}], "a": "D", "lec": {"n": 3, "t": "Neural Networks"}}, {"k": "m", "n": 102, "q": "Traditional machine learning often relies on:", "o": [{"L": "A", "t": "Many trainable representation layers"}, {"L": "B", "t": "Hand-designed features plus a model"}, {"L": "C", "t": "No features and no labels at all"}, {"L": "D", "t": "Only unlabelled data and no model"}], "a": "B", "lec": {"n": 4, "t": "Deep Learning and Deep Big Data Analytics"}}, {"k": "m", "n": 113, "q": "Why can a basic RNN struggle with long sequences?", "o": [{"L": "A", "t": "It has no trainable parameters"}, {"L": "B", "t": "It cannot read any numeric input"}, {"L": "C", "t": "It requires no training data at all"}, {"L": "D", "t": "Gradients may vanish or explode"}], "a": "D", "lec": {"n": 4, "t": "Deep Learning and Deep Big Data Analytics"}}, {"k": "m", "n": 116, "q": "Which gates does a GRU typically use?", "o": [{"L": "A", "t": "Forget and output"}, {"L": "B", "t": "Input and output only"}, {"L": "C", "t": "Four identical gates"}, {"L": "D", "t": "Update and reset"}], "a": "D", "lec": {"n": 4, "t": "Deep Learning and Deep Big Data Analytics"}}, {"k": "m", "n": 120, "q": "Which three Vs of big data does the lecture name?", "o": [{"L": "A", "t": "Value, validity and visibility"}, {"L": "B", "t": "Volume, version and vendor"}, {"L": "C", "t": "Volume, velocity and variety"}, {"L": "D", "t": "Variety, value and velocity"}], "a": "C", "lec": {"n": 4, "t": "Deep Learning and Deep Big Data Analytics"}}, {"k": "m", "n": 122, "q": "Why does velocity matter for data pipelines?", "o": [{"L": "A", "t": "It reduces the number of input features used"}, {"L": "B", "t": "It changes the loss function used in training"}, {"L": "C", "t": "It removes the need for any validation data"}, {"L": "D", "t": "Streams need timely ingestion and processing"}], "a": "D", "lec": {"n": 4, "t": "Deep Learning and Deep Big Data Analytics"}}, {"k": "m", "n": 127, "q": "When should distributed tools be used?", "o": [{"L": "A", "t": "Whenever a dataset has ten rows or more"}, {"L": "B", "t": "Only when the data consists of images"}, {"L": "C", "t": "Only when the code is written in Python"}, {"L": "D", "t": "When volume or throughput justify it"}], "a": "D", "lec": {"n": 4, "t": "Deep Learning and Deep Big Data Analytics"}}, {"k": "m", "n": 129, "q": "Which application of deep learning is named for healthcare?", "o": [{"L": "A", "t": "Image analysis and clinical research"}, {"L": "B", "t": "Traffic light control and timing only"}, {"L": "C", "t": "Textbook printing and binding work"}, {"L": "D", "t": "Payroll and monthly salary processing"}], "a": "A", "lec": {"n": 4, "t": "Deep Learning and Deep Big Data Analytics"}}, {"k": "m", "n": 134, "q": "What does one pixel store in a digital image?", "o": [{"L": "A", "t": "An entire image stored in one cell"}, {"L": "B", "t": "A single label for the whole image"}, {"L": "C", "t": "A value for intensity or colour"}, {"L": "D", "t": "A file name pointing to the image"}], "a": "C", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 135, "q": "How is a colour image represented as a tensor?", "o": [{"L": "A", "t": "H x W x C"}, {"L": "B", "t": "H + W + C"}, {"L": "C", "t": "C x H only"}, {"L": "D", "t": "W x C only"}], "a": "A", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 139, "q": "Which quality checks does the lecture require throughout the pipeline?", "o": [{"L": "A", "t": "Only the total size of the image file on disk"}, {"L": "B", "t": "Only the colour palette that was chosen for it"}, {"L": "C", "t": "Only the name of the image file when stored"}, {"L": "D", "t": "Focus, exposure, resolution, labels, files"}], "a": "D", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 141, "q": "Which classical operation highlights strong intensity changes?", "o": [{"L": "A", "t": "Averaging filter"}, {"L": "B", "t": "Edge detection"}, {"L": "C", "t": "Clustering"}, {"L": "D", "t": "Embedding"}], "a": "B", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 142, "q": "Which classical operation refines binary shapes using local operations?", "o": [{"L": "A", "t": "Convolution"}, {"L": "B", "t": "Normalisation"}, {"L": "C", "t": "Dropout"}, {"L": "D", "t": "Morphology"}], "a": "D", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 144, "q": "Which descriptors are named as examples of hand-crafted features?", "o": [{"L": "A", "t": "Word embeddings and attention weights"}, {"L": "B", "t": "Colour histograms, texture, shape"}, {"L": "C", "t": "Cluster centroids and distances"}, {"L": "D", "t": "Gradient values from training"}], "a": "B", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 146, "q": "Which CNN property means filters respond to nearby pixel patterns?", "o": [{"L": "A", "t": "Local connectivity"}, {"L": "B", "t": "Weight sharing"}, {"L": "C", "t": "Global pooling"}, {"L": "D", "t": "Batch normalisation"}], "a": "A", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 147, "q": "Which task assigns one or more labels to the whole image?", "o": [{"L": "A", "t": "Object detection"}, {"L": "B", "t": "Classification"}, {"L": "C", "t": "Segmentation"}, {"L": "D", "t": "Tracking"}], "a": "B", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 149, "q": "Which task assigns a class or instance label to each pixel?", "o": [{"L": "A", "t": "Classification"}, {"L": "B", "t": "Detection"}, {"L": "C", "t": "Segmentation"}, {"L": "D", "t": "Clustering"}], "a": "C", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 150, "q": "What does transfer learning reuse?", "o": [{"L": "A", "t": "The labels of the target dataset"}, {"L": "B", "t": "Weights from a pretrained CNN"}, {"L": "C", "t": "The evaluation metrics chosen"}, {"L": "D", "t": "The image metadata fields"}], "a": "B", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 153, "q": "Which metric answers: of the predicted positives, how many are correct?", "o": [{"L": "A", "t": "Recall"}, {"L": "B", "t": "Accuracy"}, {"L": "C", "t": "Precision"}, {"L": "D", "t": "Specificity"}], "a": "C", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 154, "q": "Which metric answers: of the actual positives, how many were found?", "o": [{"L": "A", "t": "Precision"}, {"L": "B", "t": "Accuracy"}, {"L": "C", "t": "Specificity"}, {"L": "D", "t": "Recall"}], "a": "D", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 156, "q": "Which measure is used for segmentation evaluation?", "o": [{"L": "A", "t": "Accuracy at one threshold"}, {"L": "B", "t": "Precision of the positives"}, {"L": "C", "t": "Intersection over Union"}, {"L": "D", "t": "Area under the curve"}], "a": "C", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 158, "q": "What is sampling bias in an image dataset?", "o": [{"L": "A", "t": "Dataset misses the real population"}, {"L": "B", "t": "The images stored are far too large"}, {"L": "C", "t": "The labels are all numerical values"}, {"L": "D", "t": "The model runs far too slowly"}], "a": "A", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 162, "q": "What does motion estimation compute?", "o": [{"L": "A", "t": "Which class appears in the frame"}, {"L": "B", "t": "How many objects exist in total"}, {"L": "C", "t": "The file compression ratio used"}, {"L": "D", "t": "How pixels move between frames"}], "a": "D", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 164, "q": "Which factors cause tracking errors?", "o": [{"L": "A", "t": "Too many labels in the training set"}, {"L": "B", "t": "Occlusion, blur and camera motion"}, {"L": "C", "t": "Too few colour channels in total"}, {"L": "D", "t": "Slow access to the storage disk"}], "a": "B", "lec": {"n": 5, "t": "Artificial Intelligence and Image Analysis"}}, {"k": "m", "n": 167, "q": "Which modality produces a 2D projection image?", "o": [{"L": "A", "t": "CT scan"}, {"L": "B", "t": "MRI"}, {"L": "C", "t": "Ultrasound"}, {"L": "D", "t": "X-ray"}], "a": "D", "lec": {"n": 6, "t": "Data Science in Radiology"}}, {"k": "m", "n": 173, "q": "Which data preparation step checks image completeness, artifacts and label reliability?", "o": [{"L": "A", "t": "De-identification"}, {"L": "B", "t": "Standardisation"}, {"L": "C", "t": "Augmentation"}, {"L": "D", "t": "Quality control"}], "a": "D", "lec": {"n": 6, "t": "Data Science in Radiology"}}, {"k": "m", "n": 191, "q": "Which task assigns a category to a document or message?", "o": [{"L": "A", "t": "Text classification"}, {"L": "B", "t": "Machine translation"}, {"L": "C", "t": "Question answering"}, {"L": "D", "t": "Named entity recognition"}], "a": "A", "lec": {"n": 7, "t": "Ontology and Natural Language Processing"}}, {"k": "m", "n": 193, "q": "Which task converts text from one language to another?", "o": [{"L": "A", "t": "Machine translation"}, {"L": "B", "t": "Text classification"}, {"L": "C", "t": "Information extraction"}, {"L": "D", "t": "Question answering"}], "a": "A", "lec": {"n": 7, "t": "Ontology and Natural Language Processing"}}, {"k": "m", "n": 194, "q": "Which task produces answers based on a question and available information?", "o": [{"L": "A", "t": "Machine translation"}, {"L": "B", "t": "Question answering"}, {"L": "C", "t": "Text classification"}, {"L": "D", "t": "Information extraction"}], "a": "B", "lec": {"n": 7, "t": "Ontology and Natural Language Processing"}}, {"k": "m", "n": 195, "q": "NLP combines linguistic knowledge with:", "o": [{"L": "A", "t": "Only hand-written grammar rules"}, {"L": "B", "t": "Only structured database queries"}, {"L": "C", "t": "Statistics and machine learning"}, {"L": "D", "t": "Only image processing pipelines"}], "a": "C", "lec": {"n": 7, "t": "Ontology and Natural Language Processing"}}, {"k": "m", "n": 197, "q": "Which preprocessing step splits text into words, subwords or sentences?", "o": [{"L": "A", "t": "Stemming"}, {"L": "B", "t": "Tokenisation"}, {"L": "C", "t": "Normalisation"}, {"L": "D", "t": "Embedding"}], "a": "B", "lec": {"n": 7, "t": "Ontology and Natural Language Processing"}}, {"k": "m", "n": 199, "q": "Which representation counts words in a document?", "o": [{"L": "A", "t": "TF-IDF"}, {"L": "B", "t": "Dense embeddings"}, {"L": "C", "t": "Attention weights"}, {"L": "D", "t": "Bag of Words"}], "a": "D", "lec": {"n": 7, "t": "Ontology and Natural Language Processing"}}, {"k": "m", "n": 203, "q": "What does an ontology define?", "o": [{"L": "A", "t": "The pixels and channels of an image"}, {"L": "B", "t": "Concepts and their relationships"}, {"L": "C", "t": "The weights and biases of a network"}, {"L": "D", "t": "The rows and columns of a data table"}], "a": "B", "lec": {"n": 7, "t": "Ontology and Natural Language Processing"}}, {"k": "m", "n": 205, "q": "Which element of an ontology is an individual?", "o": [{"L": "A", "t": "Patient_01"}, {"L": "B", "t": "Patient"}, {"L": "C", "t": "hasStudyDate"}, {"L": "D", "t": "Disease"}], "a": "A", "lec": {"n": 7, "t": "Ontology and Natural Language Processing"}}, {"k": "m", "n": 206, "q": "What is the difference between a knowledge graph and an ontology?", "o": [{"L": "A", "t": "They are exactly the same thing in practice"}, {"L": "B", "t": "Graph holds facts, ontology defines terms"}, {"L": "C", "t": "Graph defines terms, ontology holds facts"}, {"L": "D", "t": "Neither of them can ever be queried"}], "a": "B", "lec": {"n": 7, "t": "Ontology and Natural Language Processing"}}, {"k": "m", "n": 207, "q": "Which example shows two expressions mapped to one concept?", "o": [{"L": "A", "t": "Two unrelated words kept completely apart"}, {"L": "B", "t": "Heart attack and myocardial infarction"}, {"L": "C", "t": "A word removed as a common stop word"}, {"L": "D", "t": "A sentence split into its tokens"}], "a": "B", "lec": {"n": 7, "t": "Ontology and Natural Language Processing"}}, {"k": "m", "n": 210, "q": "Which application is named for ontologies with NLP?", "o": [{"L": "A", "t": "Image compression and long-term storage"}, {"L": "B", "t": "Semantic search and decision support"}, {"L": "C", "t": "Network routing and traffic switching"}, {"L": "D", "t": "Database sharding and nightly backup"}], "a": "B", "lec": {"n": 7, "t": "Ontology and Natural Language Processing"}}, {"k": "t", "n": 1, "q": "Data science, artificial intelligence and machine learning are three names for exactly the same activity.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 5, "q": "Correlation between two variables is enough to conclude that one causes the other.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 7, "q": "Overfitting means the model performs better on new examples than on training examples.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 10, "q": "Machine learning requires every rule to be written explicitly by a human.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 14, "q": "K-means is a supervised classification algorithm.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 17, "q": "K-means always converges to the same clustering whatever the initial centroids.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 20, "q": "In an SVM, all training points influence the final boundary equally.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 23, "q": "With a large gamma, the RBF kernel has a wide, smooth influence.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 27, "q": "With TP = 40, FN = 20, FP = 10 and TN = 130, recall is 80%.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 30, "q": "A prediction and a decision are the same thing.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 37, "q": "The tanh function maps values to the range (0, 1).", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 38, "q": "Forward propagation updates the weights of the network.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 42, "q": "Gradients flow forward from the input layer to the output layer during backpropagation.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 45, "q": "For a target y = 1, a prediction of p = 0.9 gives a higher loss than p = 0.1.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 49, "q": "Pooling increases the spatial size of feature maps.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 53, "q": "Attention prevents parallel computation across tokens during training.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 58, "q": "Spark MLlib is presented as a replacement for specialised deep-learning frameworks.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 59, "q": "A deeper network is guaranteed to perform better regardless of data and compute.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 61, "q": "Image resolution is the same thing as physical size.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 63, "q": "Classical image-processing rules are typically learned end to end from labels.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 69, "q": "Precision answers what fraction of actual positives were found.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 76, "q": "A random image-level split is always safe when several images belong to the same patient.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 79, "q": "Specificity is the fraction of actual positive cases that were detected.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 82, "q": "A model output in radiology is a diagnosis that replaces the radiologist's review.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 84, "q": "Stemming uses linguistic analysis while lemmatisation uses crude rules.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 87, "q": "Contextual embeddings give a word the same vector in every sentence.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}, {"k": "t", "n": 90, "q": "Structured knowledge eliminates all uncertainty in language.", "o": [{"L": "T", "t": "True"}, {"L": "F", "t": "False"}], "a": "F", "lec": null}];
-const $=id=>document.getElementById(id);
-let order=[], idx=0, answers=[], shuffleOn=true, instantOn=false, locked=false;
+const DATA = {"mcq": [{"q": "Which field finds useful knowledge in data by combining statistics, mathematics, computing and domain expertise?", "o": ["Data science", "Machine learning", "Data engineering", "Business analytics"], "a": 0, "lec": 1}, {"q": "According to the lecture, artificial intelligence performs:", "o": ["Tasks that follow a fixed list of written rules", "Tasks that only sort rows in a spreadsheet", "Tasks that only store files for later use", "Tasks that normally require human intelligence"], "a": 3, "lec": 1}, {"q": "Machine learning is best described as:", "o": ["Applying hand-written rules to data", "Storing facts inside an ontology", "Displaying results in dashboards", "Learning patterns from examples"], "a": 3, "lec": 1}, {"q": "Collecting data with stewardship and metadata belongs to which step?", "o": ["Explore the data", "Model the data", "Gather the data", "Share the evidence"], "a": 2, "lec": 1}, {"q": "Cleaning, inspecting and looking for patterns belongs to which step?", "o": ["Gather the data", "Model the data", "Explore the data", "Share the findings"], "a": 2, "lec": 1}, {"q": "Sharing evidence, limits and next questions belongs to which step?", "o": ["Collect data with metadata", "Clean and inspect patterns", "Test alternative models", "Share evidence and limits"], "a": 3, "lec": 1}, {"q": "Treating a row as a person, an experiment, a transaction or an event illustrates that:", "o": ["Data is a representation, not reality", "All data is numerical in nature", "Every row describes exactly one person", "Data quality is always very high"], "a": 0, "lec": 1}, {"q": "What should be done before explaining why something happened?", "o": ["Fit a complex model first", "Remove every outlier first", "Describe what happened", "Collect many more labels"], "a": 2, "lec": 1}, {"q": "A visible pattern in data is best treated as:", "o": ["A starting point, not a conclusion", "Proof that one variable causes another", "A finished and complete analysis", "Evidence that the sample is biased"], "a": 0, "lec": 1}, {"q": "In modelling, leakage means:", "o": ["Data was stored in the wrong folder by mistake", "Test data influenced training or model selection", "Some rows in the data have no labels at all", "The dataset is far too small to train on properly"], "a": 1, "lec": 1}, {"q": "The useful question about an AI system is where it:", "o": ["Learns, acts and can fail", "Is hosted and then deployed", "Is licensed and then purchased", "Is documented and audited"], "a": 0, "lec": 1}, {"q": "What is the first step of k-means?", "o": ["Move each centroid to its cluster mean", "Choose k and place k initial centroids", "Repeat until assignments stop changing", "Assign each point to the nearest centroid"], "a": 1, "lec": 2}, {"q": "When does k-means stop?", "o": ["After exactly ten iterations", "When every centroid is a data point", "When the value of k becomes zero", "When assignments stop changing"], "a": 3, "lec": 2}, {"q": "In the worked example, the new centroid of cluster {A,B} is:", "o": ["(1,1)", "(1.5,1)", "(4.5,3.5)", "(2,1)"], "a": 1, "lec": 2}, {"q": "What does linear regression predict?", "o": ["A discrete class label", "A continuous value", "A probability value", "A cluster centroid"], "a": 1, "lec": 2}, {"q": "What does the maximum margin idea in an SVM choose?", "o": ["The hyperplane closest to the points", "The hyperplane with the widest gap", "The hyperplane with the most errors", "A randomly oriented hyperplane"], "a": 1, "lec": 2}, {"q": "What does the RBF kernel equal when X = X'?", "o": ["0", "1", "-1", "2"], "a": 1, "lec": 2}, {"q": "What does the RBF kernel approach as the distance between points grows?", "o": ["1", "-1", "2", "0"], "a": 3, "lec": 2}, {"q": "A small gamma in the RBF kernel gives:", "o": ["Narrow and local influence", "Almost no influence at all", "A linear boundary always", "Wide and smooth influence"], "a": 3, "lec": 2}, {"q": "In the lecture's confusion matrix, TP=40, FN=20, FP=10, TN=130. Accuracy is:", "o": ["80%", "66.7%", "75%", "85%"], "a": 3, "lec": 2}, {"q": "With TP=40, FN=20, FP=10, TN=130, precision is:", "o": ["80%", "85%", "66.7%", "90%"], "a": 0, "lec": 2}, {"q": "Which formula gives recall?", "o": ["TP/(TP+FP)", "TN/(TN+FP)", "TP/(TP+FN)", "(TP+TN)/total"], "a": 2, "lec": 2}, {"q": "Why is a single machine limited for learning at scale?", "o": ["No operating system installed", "Cannot read files from disk", "Memory and compute time", "Cannot store any labels"], "a": 2, "lec": 2}, {"q": "What does the k parameter in k-means set?", "o": ["The number of iterations", "The learning rate value", "The number of clusters", "The number of input features"], "a": 2, "lec": 2}, {"q": "In the worked example, points A and B are assigned to cluster 1 because:", "o": ["They were labelled in advance", "They have the smallest coordinates", "Each is closer to centroid 1 than to the others", "Cluster 1 was chosen at random"], "a": 2, "lec": 2}, {"q": "Which statement about the train/test split is correct?", "o": ["The test set is used to fit parameters", "The test set replaces validation data", "The test set stays unseen in training", "The test set must be the largest one"], "a": 2, "lec": 2}, {"q": "A model with high training accuracy and poor test accuracy is most likely:", "o": ["Underfitted", "Overfitted", "Perfectly fitted", "Unsupervised"], "a": 1, "lec": 2}, {"q": "Which task is a regression task?", "o": ["Predicting a house price", "Predicting spam or not spam", "Grouping customers into clusters", "Reducing the number of dimensions"], "a": 0, "lec": 2}, {"q": "What does a layer of a network mean?", "o": ["A single file of prepared training data", "One complete pass over the training data", "A particular type of loss function", "Units at the same computational depth"], "a": 3, "lec": 3}, {"q": "Which three layers does the lecture name in a network architecture?", "o": ["Train, validation and test", "Input, hidden and output", "Convolution, pooling, dense", "Encoder, decoder and loss"], "a": 1, "lec": 3}, {"q": "Which activation is defined as max(0,z)?", "o": ["Sigmoid", "Tanh", "Softmax", "ReLU"], "a": 3, "lec": 3}, {"q": "Which activation maps values to (-1,1) and is zero-centred?", "o": ["ReLU", "Sigmoid", "Tanh", "Softmax"], "a": 2, "lec": 3}, {"q": "Which formula is the sigmoid function?", "o": ["1/(1+e^-2z)", "1/(1-e^-z)", "1/(1+e^-z)", "1/(1+2e^-z)"], "a": 2, "lec": 3}, {"q": "Which loss is common for regression?", "o": ["Binary cross-entropy", "Hinge loss function", "Triplet ranking loss", "Mean squared error"], "a": 3, "lec": 3}, {"q": "What does the learning rate eta control?", "o": ["The total number of hidden layers", "The step size along the gradient", "The overall size of the training set", "The number of output classes"], "a": 1, "lec": 3}, {"q": "Which challenge means the model memorises training patterns and performs poorly on unseen data?", "o": ["Overfitting", "Data dependence", "Compute cost", "Interpretability"], "a": 0, "lec": 3}, {"q": "What does training change in a network?", "o": ["The weights, to reduce the error", "The input data and its labels", "The definition of the loss function", "The held-out test set labels"], "a": 0, "lec": 3}, {"q": "Which statement about deep learning compute cost is correct?", "o": ["No special hardware is ever needed", "Substantial memory, time and energy", "Cost is independent of data size", "Training is always cheaper than inference"], "a": 1, "lec": 3}, {"q": "Which statement about forward propagation is correct?", "o": ["Weights are updated inside the pass", "Gradients are computed in this pass", "The loss is minimised inside the pass", "No weights are changed in this pass"], "a": 3, "lec": 3}, {"q": "What does a loss function convert prediction error into?", "o": ["A vector of freshly made labels", "A completely new training dataset", "A single learning rate value", "A scalar objective to minimise"], "a": 3, "lec": 3}, {"q": "Traditional machine learning often relies on:", "o": ["Many trainable representation layers", "Hand-designed features plus a model", "No features and no labels at all", "Only unlabelled data and no model"], "a": 1, "lec": 4}, {"q": "Why can a basic RNN struggle with long sequences?", "o": ["It has no trainable parameters", "It cannot read any numeric input", "It requires no training data at all", "Gradients may vanish or explode"], "a": 3, "lec": 4}, {"q": "Which gates does a GRU typically use?", "o": ["Forget and output", "Input and output only", "Four identical gates", "Update and reset"], "a": 3, "lec": 4}, {"q": "Which three Vs of big data does the lecture name?", "o": ["Value, validity and visibility", "Volume, version and vendor", "Volume, velocity and variety", "Variety, value and velocity"], "a": 2, "lec": 4}, {"q": "Why does velocity matter for data pipelines?", "o": ["It reduces the number of input features used", "It changes the loss function used in training", "It removes the need for any validation data", "Streams need timely ingestion and processing"], "a": 3, "lec": 4}, {"q": "When should distributed tools be used?", "o": ["Whenever a dataset has ten rows or more", "Only when the data consists of images", "Only when the code is written in Python", "When volume or throughput justify it"], "a": 3, "lec": 4}, {"q": "Which application of deep learning is named for healthcare?", "o": ["Image analysis and clinical research", "Traffic light control and timing only", "Textbook printing and binding work", "Payroll and monthly salary processing"], "a": 0, "lec": 4}, {"q": "What does one pixel store in a digital image?", "o": ["An entire image stored in one cell", "A single label for the whole image", "A value for intensity or colour", "A file name pointing to the image"], "a": 2, "lec": 5}, {"q": "How is a colour image represented as a tensor?", "o": ["H x W x C", "H + W + C", "C x H only", "W x C only"], "a": 0, "lec": 5}, {"q": "Which quality checks does the lecture require throughout the pipeline?", "o": ["Only the total size of the image file on disk", "Only the colour palette that was chosen for it", "Only the name of the image file when stored", "Focus, exposure, resolution, labels, files"], "a": 3, "lec": 5}, {"q": "Which classical operation highlights strong intensity changes?", "o": ["Averaging filter", "Edge detection", "Clustering", "Embedding"], "a": 1, "lec": 5}, {"q": "Which classical operation refines binary shapes using local operations?", "o": ["Convolution", "Normalisation", "Dropout", "Morphology"], "a": 3, "lec": 5}, {"q": "Which descriptors are named as examples of hand-crafted features?", "o": ["Word embeddings and attention weights", "Colour histograms, texture, shape", "Cluster centroids and distances", "Gradient values from training"], "a": 1, "lec": 5}, {"q": "Which CNN property means filters respond to nearby pixel patterns?", "o": ["Local connectivity", "Weight sharing", "Global pooling", "Batch normalisation"], "a": 0, "lec": 5}, {"q": "Which task assigns one or more labels to the whole image?", "o": ["Object detection", "Classification", "Segmentation", "Tracking"], "a": 1, "lec": 5}, {"q": "Which task assigns a class or instance label to each pixel?", "o": ["Classification", "Detection", "Segmentation", "Clustering"], "a": 2, "lec": 5}, {"q": "What does transfer learning reuse?", "o": ["The labels of the target dataset", "Weights from a pretrained CNN", "The evaluation metrics chosen", "The image metadata fields"], "a": 1, "lec": 5}, {"q": "Which metric answers: of the predicted positives, how many are correct?", "o": ["Recall", "Accuracy", "Precision", "Specificity"], "a": 2, "lec": 5}, {"q": "Which metric answers: of the actual positives, how many were found?", "o": ["Precision", "Accuracy", "Specificity", "Recall"], "a": 3, "lec": 5}, {"q": "Which measure is used for segmentation evaluation?", "o": ["Accuracy at one threshold", "Precision of the positives", "Intersection over Union", "Area under the curve"], "a": 2, "lec": 5}, {"q": "What is sampling bias in an image dataset?", "o": ["Dataset misses the real population", "The images stored are far too large", "The labels are all numerical values", "The model runs far too slowly"], "a": 0, "lec": 5}, {"q": "What does motion estimation compute?", "o": ["Which class appears in the frame", "How many objects exist in total", "The file compression ratio used", "How pixels move between frames"], "a": 3, "lec": 5}, {"q": "Which factors cause tracking errors?", "o": ["Too many labels in the training set", "Occlusion, blur and camera motion", "Too few colour channels in total", "Slow access to the storage disk"], "a": 1, "lec": 5}, {"q": "Which modality produces a 2D projection image?", "o": ["CT scan", "MRI", "Ultrasound", "X-ray"], "a": 3, "lec": 6}, {"q": "Which data preparation step checks image completeness, artifacts and label reliability?", "o": ["De-identification", "Standardisation", "Augmentation", "Quality control"], "a": 3, "lec": 6}, {"q": "Which task assigns a category to a document or message?", "o": ["Text classification", "Machine translation", "Question answering", "Named entity recognition"], "a": 0, "lec": 7}, {"q": "Which task converts text from one language to another?", "o": ["Machine translation", "Text classification", "Information extraction", "Question answering"], "a": 0, "lec": 7}, {"q": "Which task produces answers based on a question and available information?", "o": ["Machine translation", "Question answering", "Text classification", "Information extraction"], "a": 1, "lec": 7}, {"q": "NLP combines linguistic knowledge with:", "o": ["Only hand-written grammar rules", "Only structured database queries", "Statistics and machine learning", "Only image processing pipelines"], "a": 2, "lec": 7}, {"q": "Which preprocessing step splits text into words, subwords or sentences?", "o": ["Stemming", "Tokenisation", "Normalisation", "Embedding"], "a": 1, "lec": 7}, {"q": "Which representation counts words in a document?", "o": ["TF-IDF", "Dense embeddings", "Attention weights", "Bag of Words"], "a": 3, "lec": 7}, {"q": "What does an ontology define?", "o": ["The pixels and channels of an image", "Concepts and their relationships", "The weights and biases of a network", "The rows and columns of a data table"], "a": 1, "lec": 7}, {"q": "Which element of an ontology is an individual?", "o": ["Patient_01", "Patient", "hasStudyDate", "Disease"], "a": 0, "lec": 7}, {"q": "What is the difference between a knowledge graph and an ontology?", "o": ["They are exactly the same thing in practice", "Graph holds facts, ontology defines terms", "Graph defines terms, ontology holds facts", "Neither of them can ever be queried"], "a": 1, "lec": 7}, {"q": "Which example shows two expressions mapped to one concept?", "o": ["Two unrelated words kept completely apart", "Heart attack and myocardial infarction", "A word removed as a common stop word", "A sentence split into its tokens"], "a": 1, "lec": 7}, {"q": "Which application is named for ontologies with NLP?", "o": ["Image compression and long-term storage", "Semantic search and decision support", "Network routing and traffic switching", "Database sharding and nightly backup"], "a": 1, "lec": 7}], "tf": ["Data science, artificial intelligence and machine learning are three names for exactly the same activity.", "Correlation between two variables is enough to conclude that one causes the other.", "Overfitting means the model performs better on new examples than on training examples.", "Machine learning requires every rule to be written explicitly by a human.", "K-means is a supervised classification algorithm.", "K-means always converges to the same clustering whatever the initial centroids.", "In an SVM, all training points influence the final boundary equally.", "With a large gamma, the RBF kernel has a wide, smooth influence.", "With TP=40, FN=20, FP=10, TN=130, recall is 80%.", "A prediction and a decision are the same thing.", "The tanh function maps values to the range (0,1).", "Forward propagation updates the weights of the network.", "Gradients flow forward from the input layer to the output layer during backpropagation.", "For a target y=1, a prediction of p=0.9 gives a higher loss than p=0.1.", "Pooling increases the spatial size of feature maps.", "Attention prevents parallel computation across tokens during training.", "Spark MLlib is presented as a replacement for specialised deep-learning frameworks.", "A deeper network is guaranteed to perform better regardless of data and compute.", "Image resolution is the same thing as physical size.", "Classical image-processing rules are typically learned end to end from labels.", "Precision answers what fraction of actual positives were found.", "A random image-level split is always safe when several images belong to the same patient.", "Specificity is the fraction of actual positive cases that were detected.", "A model output in radiology is a diagnosis that replaces the radiologist's review.", "Stemming uses linguistic analysis while lemmatisation uses crude rules.", "Contextual embeddings give a word the same vector in every sentence.", "Structured knowledge eliminates all uncertainty in language."]};
+const LS_KEY = 'ait304_progress_v1';
+let state = JSON.parse(localStorage.getItem(LS_KEY) || '{"done":[],"wrong":{}}');
+let filters = {lec:'all', wrong:false};
+let mode = 'quiz';
+let pool = [], idx = 0, answered = false, flipped = false;
 
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const lecNames = {1:'L1 علوم البيانات',2:'L2 التعلم من البيانات الضخمة',3:'L3 الشبكات العصبية',4:'L4 التعلم العميق',5:'L5 الذكاء الاصطناعي والصور',6:'L6 علوم البيانات في الأشعة',7:'L7 الأنطولوجيا و NLP'};
 
-$('swShuffle').onclick=()=>{shuffleOn=!shuffleOn;$('swShuffle').classList.toggle('on',shuffleOn);};
-$('swInstant').onclick=()=>{instantOn=!instantOn;$('swInstant').classList.toggle('on',instantOn);};
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
 
-function start(){
-  order=DATA.map((_,i)=>i);
-  if(shuffleOn) shuffle(order);
-  idx=0; answers=new Array(DATA.length).fill(null);
-  $('start').classList.add('hide'); $('result').classList.add('hide'); $('quiz').classList.remove('hide');
-  render();
-  window.scrollTo(0,0);
-}
-
-function render(){
-  const q=DATA[order[idx]];
-  locked=false;
-  $('qn').textContent=(idx+1)+' / '+DATA.length;
-  $('fill').style.width=((idx)/DATA.length*100)+'%';
-  $('lec').textContent = q.k==='m' && q.lec ? ('LECTURE '+q.lec.n+' · '+q.lec.t) : (q.k==='t'?'TRUE / FALSE':'');
-  $('stem').textContent=q.q;
-  $('fb').textContent=''; $('fb').className='fb';
-  $('next').classList.add('hide');
-  const box=$('opts'); box.innerHTML='';
-  q.o.forEach(o=>{
-    const d=document.createElement('div'); d.className='opt';
-    d.innerHTML='<span class="L">'+o.L+')</span><span></span>';
-    d.lastChild.textContent=o.t;
-    d.onclick=()=>choose(d,o.L,q);
-    box.appendChild(d);
+function buildPool(){
+  pool = [];
+  DATA.mcq.forEach((m,i)=>{
+    if(filters.lec!=='all' && m.lec!=filters.lec) return;
+    if(filters.wrong && !state.wrong['m'+i]) return;
+    pool.push({type:'mcq', id:'m'+i, i, lec:m.lec});
   });
-  window.scrollTo(0,0);
+  DATA.tf.forEach((t,i)=>{
+    if(filters.lec!=='7' && filters.lec!=='all' && !filters.wrong) {} // TF belongs to lecture 7 only
+    if(filters.lec!=='all' && filters.lec!=7) return;
+    if(filters.wrong && !state.wrong['t'+i]) return;
+    pool.push({type:'tf', id:'t'+i, i, lec:7});
+  });
 }
 
-function choose(el,L,q){
-  if(locked) return;
-  const prev=document.querySelector('.opt.sel');
-  if(prev) prev.classList.remove('sel');
-  el.classList.add('sel');
-  answers[order[idx]]=L;
-  if(instantOn){
-    locked=true;
-    const good = L===q.a;
-    document.querySelectorAll('.opt').forEach(o=>{
-      o.classList.add('lock');
-      const lab=o.querySelector('.L').textContent[0];
-      if(lab===q.a) o.classList.add('ok');
-      else if(lab===L) o.classList.add('bad');
-    });
-    const fb=$('fb');
-    fb.className='fb '+(good?'good':'wrong');
-    fb.textContent = good ? '✓ صح' : ('✗ غلط — الصح ' + q.a);
-    $('next').classList.remove('hide');
-  } else {
-    $('next').classList.remove('hide');
+function chips(){
+  const c = document.getElementById('lectureChips');
+  let h = `<button class="chip ${!filters.wrong&&filters.lec==='all'?'active':''}" data-v="all">الكل (103)</button>`;
+  for(let l=1;l<=7;l++) h += `<button class="chip ${!filters.wrong&&filters.lec==l?'active':''}" data-v="${l}">${lecNames[l].split(' ')[0]}</button>`;
+  h += `<button class="chip mistakes ${filters.wrong?'active':''}" data-v="wrong">⚠ أخطائي</button>`;
+  c.innerhtml = h; c.innerHTML = h;
+  c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    const v=b.dataset.v;
+    if(v==='wrong'){filters.wrong=!filters.wrong;} else {filters.lec=v; filters.wrong=false;}
+    idx=0; renderChips(); start();
+  });
+}
+function renderChips(){ chips(); }
+
+function updateStats(){
+  const total = 76+27;
+  document.getElementById('statText').textContent = `أجبت إجابة نهائية على ${state.done.length} من ${total}`;
+  document.getElementById('pbar').style.width = (state.done.length/total*100)+'%';
+  document.getElementById('modeText').textContent = mode==='quiz'?'وضع الاختبار':'وضع البطاقات';
+}
+
+function start(){ buildPool(); idx=0; updateStats(); next(); }
+
+function next(){
+  answered=false; flipped=false;
+  const stage=document.getElementById('stage');
+  if(pool.length===0){
+    stage.innerHTML = `<div class="card result"><div class="score">🎉</div><p>لا توجد أسئلة هنا بعد — أجب على بعض الأسئلة أولًا لتظهر أخطاؤك.</p></div>`;
+    return;
   }
+  if(idx>=pool.length){ showResult(); return; }
+  const item=pool[idx];
+  if(mode==='flash') renderFlash(item); else renderQuiz(item);
 }
 
-$('next').onclick=()=>{
-  if(answers[order[idx]]===null){ return; }
-  idx++;
-  if(idx>=DATA.length){ finish(); return; }
-  render();
-};
-
-function finish(){
-  let ok=0;
-  DATA.forEach((q,i)=>{ if(answers[i]===q.a) ok++; });
-  const pct=Math.round(ok/DATA.length*100);
-  $('quiz').classList.add('hide'); $('result').classList.remove('hide');
-  $('score').innerHTML=ok+'<small>/'+DATA.length+'</small>';
-  $('sOk').textContent=ok; $('sBad').textContent=DATA.length-ok; $('sPct').textContent=pct+'%';
-  let v='';
-  if(pct>=90) v='ده مستوى ممتاز. البنك ده خلص.';
-  else if(pct>=75) v='قريب جداً. راجع اللي غلطت فيه تحت وخلاص.';
-  else if(pct>=50) v='نص الطريق. اللي تحت ده هو اللي محتاج تذاكره بالظبط.';
-  else v='لسه بدري، بس اللي تحت ده بالظبط اللي محتاج حفظ. مش كتير.';
-  $('verdict').textContent=v;
-  const rev=$('review'); rev.innerHTML='';
-  const h=document.createElement('div'); h.className='lec rtl'; h.style.marginTop='26px'; h.textContent='اللي غلطت فيه'; rev.appendChild(h);
-  let wrong=0;
-  DATA.forEach((q,i)=>{
-    if(answers[i]===q.a) return;
-    wrong++;
-    const d=document.createElement('div'); d.className='rev';
-    const qt=document.createElement('div'); qt.className='q'; qt.textContent=q.q; d.appendChild(qt);
-    const y=document.createElement('div'); y.className='y'; y.textContent='Your answer: '+(answers[i]===null?'—':answers[i]); d.appendChild(y);
-    const c=document.createElement('div'); c.className='c';
-    let corr=q.a;
-    if(q.k==='m'){ const o=q.o.find(x=>x.L===q.a); corr=q.a+') '+o.t; }
-    else corr='False — الجملة دي غلط';
-    c.textContent='Correct: '+corr; d.appendChild(c);
-    rev.appendChild(d);
+function renderQuiz(item){
+  const stage=document.getElementById('stage');
+  let q, opts, correct;
+  if(item.type==='mcq'){
+    const m=DATA.mcq[item.i];
+    q=m.q; opts=m.o; correct=m.a;
+  } else {
+    q='صحيحة أم خاطئة؟<br><span style="color:var(--muted);font-size:.95rem">'+DATA.tf[item.i]+'</span>';
+    opts=['True — صحيحة','False — خاطئة']; correct=1; // all 27 are FALSE
+  }
+  let h=`<div class="card">
+    <div class="qmeta"><span class="tag lec">${lecNames[item.lec]}</span><span class="tag">${item.type==='mcq'?'اختيار من متعدد':'صح / خطأ'}</span><span class="tag">س ${idx+1} / ${pool.length}</span></div>
+    <div class="qq">${q}</div><div class="opts">`;
+  opts.forEach((o,i)=>{
+    h+=`<div class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${o}</span></div>`;
   });
-  if(wrong===0){ rev.innerHTML='<div class="rev" style="border-left-color:var(--green)"><div class="q">مفيش ولا غلطة. ١٠٣ من ١٠٣.</div></div>'; }
-  window.scrollTo(0,0);
+  h+=`</div><div class="feedback" id="fb"></div>
+    <div class="nav"><button class="btn" id="prevBtn">→ السابق</button><button class="btn" id="nextBtn">التالي ←</button></div>
+  </div>`;
+  stage.innerHTML=h;
+  stage.querySelectorAll('.opt').forEach(el=>el.onclick=()=>pick(item,+el.dataset.i,el));
+  document.getElementById('nextBtn').onclick=()=>{idx++; next();};
+  document.getElementById('prevBtn').onclick=()=>{if(idx>0){idx--; next();}};
 }
 
-$('go').onclick=start;
-$('again').onclick=start;
+function pick(item,i,el){
+  if(answered) return; answered=true;
+  const correct = item.type==='mcq' ? DATA.mcq[item.i].a : 1;
+  const ok = i===correct;
+  el.classList.add(ok?'correct':'wrong');
+  stage.querySelectorAll('.opt').forEach(o=>{
+    o.classList.add('disabled');
+    if(+o.dataset.i===correct) o.classList.add('correct');
+  });
+  const fb=document.getElementById('fb');
+  fb.className='feedback '+(ok?'ok':'no');
+  fb.textContent = ok ? '✔ إجابة صحيحة!' : `✖ خطأ — الإجابة الصحيحة: ${'ABCD'[correct]}`;
+  if(!state.done.includes(item.id)) state.done.push(item.id);
+  if(ok) delete state.wrong[item.id]; else state.wrong[item.id]=true;
+  save(); updateStats();
+}
+
+function renderFlash(item){
+  const stage=document.getElementById('stage');
+  let front, back, lec=item.lec;
+  if(item.type==='mcq'){
+    const m=DATA.mcq[item.i];
+    front=m.q;
+    back=`الإجابة: <span style="color:var(--good)">${'ABCD'[m.a]}) ${m.o[m.a]}</span>`;
+  } else {
+    front='صحيحة أم خاطئة؟<br><span style="font-size:.95rem;font-weight:400">'+DATA.tf[item.i]+'</span>';
+    back='الإجابة: <span style="color:var(--bad)">False — خاطئة</span>';
+  }
+  stage.innerHTML=`<div class="flash" id="flashCard"><div class="flash-inner">
+    <div class="face front"><div class="lbl">${lecNames[lec]} · بطاقة ${idx+1}/${pool.length}</div><div class="big">${front}</div><div class="hint">انقر لقلب البطاقة وكشف الإجابة</div></div>
+    <div class="face back"><div class="lbl">الإجابة</div><div class="big">${back}</div><div class="hint">انقر للعودة إلى السؤال</div></div>
+  </div></div>
+  <div class="nav" style="margin-top:14px"><button class="btn" id="prevBtn">→ السابق</button><button class="btn" id="knowBtn">✔ عرفتها (احتسب)</button><button class="btn" id="nextBtn">التالي ←</button></div>`;
+  document.getElementById('flashCard').onclick=()=>document.getElementById('flashCard').classList.toggle('flipped');
+  document.getElementById('nextBtn').onclick=()=>{idx++; next();};
+  document.getElementById('prevBtn').onclick=()=>{if(idx>0){idx--; next();}};
+  document.getElementById('knowBtn').onclick=()=>{
+    if(!state.done.includes(item.id)){state.done.push(item.id); delete state.wrong[item.id]; save(); updateStats();}
+    idx++; next();
+  };
+}
+
+function showResult(){
+  const wrongCount=Object.keys(state.wrong).length;
+  const pct=Math.round(state.done.length/103*100);
+  document.getElementById('stage').innerHTML=`<div class="card result">
+    <div class="score">${pct}%</div>
+    <p>أجبت على ${state.done.length} من 103 سؤالًا · أخطاء قائمة: ${wrongCount}</p>
+    <button class="btn" id="againBtn">↺ إعادة المحاولة بهذه المجموعة</button>
+    <button class="btn" id="wrongBtn" style="margin-right:8px">⚠ راجع أخطائي فقط</button>
+  </div>`;
+  document.getElementById('againBtn').onclick=start;
+  document.getElementById('wrongBtn').onclick=()=>{filters.wrong=true; filters.lec='all'; idx=0; renderChips(); start();};
+}
+
+document.getElementById('modeSel').onchange=e=>{mode=e.target.value; start();};
+document.getElementById('shuffleBtn').onclick=()=>{for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];} idx=0; next();};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('مسح كل التقدم المحفوظ؟')){state={done:[],wrong:{}}; save(); start();}};
+
+renderChips(); start();
 </script>
 </body>
 </html>
